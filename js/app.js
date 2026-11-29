@@ -563,6 +563,7 @@ function renderDocs() {
     : `<div style="height:140px;border:1px dashed #666;display:flex;align-items:center;justify-content:center;color:#666;font-size:10pt">[Tempelkan Foto Kondisi Jembatan]</div>`;
 
   const html = `
+    <!-- 1. BAP -->
     <div class="doc-item" id="doc-bap">
       <div class="doc-badge-label">1. Berita Acara Pemeriksaan (BAP)</div>
       ${getKopSurat()}
@@ -585,13 +586,16 @@ function renderDocs() {
         <li>Petugas lapangan telah memberikan sosialisasi persuasif mengenai ketentuan garis sempadan serta mekanisme pengurusan izin resmi.</li>
         <li>Pemilik bangunan bersikap kooperatif dan bersedia mengajukan permohonan Rekomtek serta mematuhi seluruh hasil evaluasi teknis.</li>
       </ol>
-      <div style="margin-top:24px;display:flex;justify-content:space-between;gap:8px;font-size:10pt">
+      
+      <!-- Blok Tanda Tangan -->
+      <div class="ttd-block" style="margin-top:24px;display:flex;justify-content:space-between;gap:8px;font-size:10pt">
         <div style="text-align:center;flex:1">Pemilik / Penanggung Jawab<br/><br/><br/><br/>(<b>${pemilik}</b>)</div>
         <div style="text-align:center;flex:1">Petugas Lapangan<br/><br/><br/><br/>(<b>${petugas}</b>)${nipLineBap}</div>
         <div style="text-align:center;flex:1">Mengetahui / Saksi<br/><br/><br/><br/>(<b>${saksi}</b>)${saksiKetLine}</div>
       </div>
     </div>
 
+    <!-- 2. Surat Pernyataan -->
     <div class="doc-item" id="doc-pernyataan">
       <div class="doc-badge-label">2. Surat Pernyataan Kesanggupan</div>
       ${getKopSurat()}
@@ -612,13 +616,16 @@ function renderDocs() {
         <li>Saya bertanggung jawab penuh atas biaya perbaikan apabila terjadi kerusakan saluran/tanggul irigasi akibat keberadaan jembatan.</li>
         <li>Saya bersedia membongkar bangunan secara sukarela tanpa menuntut ganti rugi apabila lahan dibutuhkan pemerintah.</li>
       </ol>
-      <div style="margin-top:24px;display:flex;justify-content:flex-end">
+      
+      <!-- Blok Tanda Tangan -->
+      <div class="ttd-block" style="margin-top:24px;display:flex;justify-content:flex-end">
         <div style="text-align:center;width:210px">
           ${kab}, ${tgl}<br/>Yang Membuat Pernyataan,<br/><br/><span style="font-size:8.5pt;color:#555">[Meterai Rp10.000]</span><br/><br/>(<b>${pemilik}</b>)
         </div>
       </div>
     </div>
 
+    <!-- 3. Surat Permohonan -->
     <div class="doc-item" id="doc-permohonan">
       <div class="doc-badge-label">3. Surat Permohonan Rekomtek</div>
       ${getKopSurat()}
@@ -647,13 +654,16 @@ function renderDocs() {
         <li>Berita Acara Pemeriksaan Lapangan (BAP).</li>
       </ol>
       <p style="margin-top:8px">Demikian permohonan ini kami ajukan. Atas perhatian Bapak/Ibu, kami ucapkan terima kasih.</p>
-      <div style="margin-top:24px;display:flex;justify-content:flex-end">
+      
+      <!-- Blok Tanda Tangan -->
+      <div class="ttd-block" style="margin-top:24px;display:flex;justify-content:flex-end">
         <div style="text-align:center;width:210px">
           ${kab}, ${tgl}<br/>Hormat saya,<br/>Pemohon,<br/><br/><br/>(<b>${pemilik}</b>)
         </div>
       </div>
     </div>
 
+    <!-- 4. Nota Dinas -->
     <div class="doc-item" id="doc-nota">
       <div class="doc-badge-label">4. Nota Dinas Laporan</div>
       ${getKopSurat()}
@@ -673,13 +683,16 @@ function renderDocs() {
         <li><b>Langkah Penanganan:</b> Kami bersama saksi (${saksi}${ketSaksi ? ' - ' + ketSaksi : ''}) telah melakukan sosialisasi persuasif. Pemilik kooperatif dan telah menandatangani BAP serta Surat Pernyataan Kesanggupan bermeterai.</li>
       </ol>
       <p style="margin-top:8px">Mohon arahan dan tindak lanjut peninjauan oleh Tim Rekomtek ${val('namaBalai')}. Terima kasih.</p>
-      <div style="margin-top:24px;display:flex;justify-content:flex-end">
+      
+      <!-- Blok Tanda Tangan -->
+      <div class="ttd-block" style="margin-top:24px;display:flex;justify-content:flex-end">
         <div style="text-align:center;width:210px">
           Petugas Lapangan,<br/><br/><br/><br/>(<b>${petugas}</b>)${nipLineNota}
         </div>
       </div>
     </div>
 
+    <!-- 5. Lampiran -->
     <div class="doc-item" id="doc-lampiran">
       <div class="doc-badge-label">5. Lampiran Sketsa & Foto</div>
       ${getKopSurat()}
@@ -712,29 +725,42 @@ function buildPrintableHtmlForPdf() {
   if (!container.innerHTML.trim()) renderDocs();
   const clone = container.cloneNode(true);
 
+  // Hapus elemen label/badge UI yang tidak perlu dicetak
+  clone.querySelectorAll(".doc-badge-label").forEach(el => el.remove());
+
   return `<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8" />
 <style>
-  @page { size: A4; margin: 14mm 16mm; }
-  body { font-family: "Times New Roman", Times, serif; font-size: 11pt; line-height: 1.45; color: #000; margin: 0; padding: 0; }
-  .doc-item { page-break-after: always; }
+  @page { size: A4 portrait; margin: 15mm 20mm; }
+  body { font-family: "Times New Roman", Times, serif; font-size: 11pt; line-height: 1.4; color: #000; margin: 0; padding: 0; }
+  .doc-item { page-break-after: always; break-inside: avoid; }
   .doc-item:last-child { page-break-after: auto; }
-  .kop-surat-wrap { border-bottom: 2.5px solid #000; padding-bottom: 5px; margin-bottom: 12px; }
-  .kop-surat-wrap::after { content: ""; display: block; border-bottom: 0.8px solid #000; margin-top: 2px; }
+  
+  /* Kop Surat */
+  .kop-surat-wrap { border-bottom: 2px solid #000; padding-bottom: 4px; margin-bottom: 10px; }
+  .kop-surat-wrap::after { content: ""; display: block; border-bottom: 0.5px solid #000; margin-top: 2px; }
   .kop-surat-inner { display: flex; align-items: center; gap: 10px; }
-  .kop-logo-box { width: 64px; height: 64px; flex-shrink: 0; border: 1px solid #000; }
+  .kop-logo-box { width: 60px; height: 60px; flex-shrink: 0; border: none; }
   .kop-text-box { flex: 1; text-align: center; font-family: Arial, Helvetica, sans-serif; line-height: 1.2; }
-  .kop-line-1 { font-size: 11pt; font-weight: 700; }
-  .kop-line-2 { font-size: 10.5pt; font-weight: 700; }
+  .kop-line-1 { font-size: 11pt; font-weight: bold; }
+  .kop-line-2 { font-size: 10.5pt; font-weight: bold; }
   .kop-line-3 { font-size: 12pt; font-weight: 900; }
-  .kop-line-4 { font-size: 8.5pt; }
-  .doc-table { width: 100%; border-collapse: collapse; margin: 8px 0; }
-  .doc-table td { vertical-align: top; padding: 2px 0; }
+  .kop-line-4 { font-size: 8pt; }
+  
+  /* Tabel */
+  .doc-table { width: 100%; border-collapse: collapse; margin: 6px 0; }
+  .doc-table td { vertical-align: top; padding: 1px 0; font-size: 11pt; }
   .doc-table td:first-child { width: 38%; padding-right: 6px; }
   .doc-table td:nth-child(2) { width: 12px; text-align: center; }
-  .sketsa-img { display: block !important; width: 100%; max-width: 100%; margin: 8px auto; }
+  
+  /* Tanda Tangan */
+  .ttd-block { page-break-inside: avoid; break-inside: avoid; }
+  
+  /* Gambar */
+  .sketsa-img { display: block !important; width: 100%; max-width: 100%; max-height: 300px; object-fit: contain; margin: 8px auto; }
+  img { max-width: 100%; max-height: 200px; object-fit: contain; }
 </style>
 </head>
 <body>${clone.innerHTML}</body>
