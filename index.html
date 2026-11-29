@@ -801,8 +801,8 @@
         <div class="field-row">
           <div class="field-icon" style="background:#EAEEF7"><i data-lucide="badge-check" style="width:17px;height:17px;color:#2B3E70"></i></div>
           <div class="field-body">
-            <label class="field-label" for="nipPetugas">NIP / NRP Petugas</label>
-            <input id="nipPetugas" type="text" oninput="onDataChange()" class="field-input" placeholder="Nomor induk pegawai" />
+            <label class="field-label" for="nipPetugas">NIP / Nomor Petugas (Opsional / Bisa Dikosongi)</label>
+            <input id="nipPetugas" type="text" oninput="onDataChange()" class="field-input" placeholder="Boleh kosong atau isi NIP / Nomor Petugas" />
           </div>
         </div>
         <div class="field-row">
@@ -815,8 +815,15 @@
         <div class="field-row">
           <div class="field-icon" style="background:#E8F5E9"><i data-lucide="users" style="width:17px;height:17px;color:#34C759"></i></div>
           <div class="field-body">
-            <label class="field-label" for="namaSaksi">Saksi (Perangkat Desa / Babinsa)</label>
-            <input id="namaSaksi" type="text" oninput="onDataChange()" class="field-input" placeholder="Nama & jabatan saksi" />
+            <label class="field-label" for="namaSaksi">Nama Saksi (Perangkat Desa / Babinsa / Warga)</label>
+            <input id="namaSaksi" type="text" oninput="onDataChange()" class="field-input" placeholder="Nama lengkap saksi" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-icon" style="background:#FFF3E0"><i data-lucide="info" style="width:17px;height:17px;color:#FF9500"></i></div>
+          <div class="field-body">
+            <label class="field-label" for="ketSaksi">Jabatan & Keterangan Saksi (NIP / No. HP)</label>
+            <input id="ketSaksi" type="text" oninput="onDataChange()" class="field-input" placeholder="Contoh: Kepala Desa • No. HP 0812xxxx / NIP ..." />
           </div>
         </div>
       </div>
@@ -971,13 +978,27 @@
         </div>
       </div>
 
-      <div class="px-4 pb-4">
+      <div class="px-4 pb-4 space-y-2.5">
         <button type="button" onclick="window.print()" class="ios-btn ios-btn-primary">
           <i data-lucide="printer" style="width:18px;height:18px"></i>
-          Cetak / Simpan Semua Jadi PDF
+          Cetak / Simpan Lokal Jadi PDF
         </button>
-        <div class="text-center text-[12px] text-[#6D6D72] mt-2">
-          Pilih tujuan printer <b>"Save as PDF"</b> pada dialog cetak HP Anda.
+
+        <button type="button" id="btn-sync-gas" onclick="kirimKeGoogleDriveDanSheets()" class="ios-btn ios-btn-success">
+          <i data-lucide="cloud-upload" style="width:18px;height:18px"></i>
+          Simpan PDF ke Drive & Data ke Sheets
+        </button>
+
+        <div id="gas-result-box" class="hidden p-3 rounded-xl bg-white border border-gray-200 text-[13px] space-y-1.5">
+          <div class="font-bold text-[#166534]">Berhasil Diunggah ke Google Workspace</div>
+          <div id="gas-pdf-name" class="text-gray-700 break-all"></div>
+          <a id="gas-pdf-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-[#2B3E70] underline">
+            Buka File PDF di Google Drive
+          </a>
+        </div>
+
+        <div class="text-center text-[12px] text-[#6D6D72]">
+          Pilih tujuan printer <b>"Save as PDF"</b> untuk cetak lokal, atau gunakan tombol hijau untuk kirim ke Drive & Sheets.
         </div>
       </div>
     </section>
@@ -1046,7 +1067,7 @@
       <div class="sop-card">
         <div class="flex items-center gap-2.5 mb-2">
           <span class="sop-step-badge">2</span>
-          <div class="text-[14px] font-bold text-gray-900">Sosialisasi Persuasif & Berkas Awal</div>
+	<div class="text-[14px] font-bold text-gray-900">Sosialisasi Persuasif & Berkas Awal</div>
         </div>
         <label class="check-item" data-chk="chk-7">
           <input type="checkbox" onchange="toggleChecklist(this)" />
@@ -1204,7 +1225,7 @@
     "kementerian", "ditjen", "namaBalai", "alamatKantor",
     "tanggalSurat", "daerahIrigasi", "namaSaluran", "desaKec", "kabupaten", "koordinat",
     "namaPemilik", "nikPemilik", "pekerjaanPemilik", "hpPemilik", "alamatPemilik",
-    "namaPetugas", "nipPetugas", "jabatanAtasan", "namaSaksi",
+    "namaPetugas", "nipPetugas", "jabatanAtasan", "namaSaksi", "ketSaksi",
     "material", "peruntukan", "tiangSaluran", "panjangJembatan", "lebarJembatan", "freeboard",
     "wmCatatan"
   ];
@@ -1620,7 +1641,10 @@
     const tgl = formatTanggalIndo(document.getElementById('tanggalSurat').value);
     const di = val('daerahIrigasi'), sal = val('namaSaluran'), desa = val('desaKec'), kab = val('kabupaten'), gps = val('koordinat');
     const pemilik = val('namaPemilik'), nik = val('nikPemilik'), kerja = val('pekerjaanPemilik'), hp = val('hpPemilik'), alamat = val('alamatPemilik');
-    const petugas = val('namaPetugas'), nip = val('nipPetugas'), atasan = val('jabatanAtasan'), saksi = val('namaSaksi');
+    const petugas = val('namaPetugas'), nipRaw = (document.getElementById('nipPetugas')?.value || '').trim(), nip = nipRaw ? escapeHtml(nipRaw) : '', atasan = val('jabatanAtasan'), saksi = val('namaSaksi'), ketSaksiRaw = (document.getElementById('ketSaksi')?.value || '').trim(), ketSaksi = ketSaksiRaw ? escapeHtml(ketSaksiRaw) : '';
+    const nipLineBap = nip ? `<br/>${nip}` : '';
+    const nipLineNota = nip ? `<br/>${nip}` : '';
+    const saksiKetLine = ketSaksi ? `<br/><span style="font-size:9pt">${ketSaksi}</span>` : '';
     const mat = val('material'), peruntukan = val('peruntukan'), tiang = val('tiangSaluran');
     const pjg = val('panjangJembatan','...'), lbr = val('lebarJembatan','...'), fb = val('freeboard','...');
     const fotoHtml = fotoDataUrl
@@ -1652,8 +1676,8 @@
         </ol>
         <div style="margin-top:24px;display:flex;justify-content:space-between;gap:8px;font-size:10pt">
           <div style="text-align:center;flex:1">Pemilik / Penanggung Jawab<br/><br/><br/><br/>(<b>${pemilik}</b>)</div>
-          <div style="text-align:center;flex:1">Petugas Lapangan<br/><br/><br/><br/>(<b>${petugas}</b>)<br/>NIP. ${nip}</div>
-          <div style="text-align:center;flex:1">Mengetahui / Saksi<br/><br/><br/><br/>(<b>${saksi}</b>)</div>
+          <div style="text-align:center;flex:1">Petugas Lapangan<br/><br/><br/><br/>(<b>${petugas}</b>)${nipLineBap}</div>
+          <div style="text-align:center;flex:1">Mengetahui / Saksi<br/><br/><br/><br/>(<b>${saksi}</b>)${saksiKetLine}</div>
         </div>
       </div>
 
@@ -1735,12 +1759,12 @@
         <ol style="padding-left:20px;margin:0">
           <li><b>Lokasi & Identitas:</b> Jembatan terletak di <b>${sal}</b>, <b>${di}</b>, ${desa}, ${kab} (Koordinat: ${gps}), dibangun oleh Sdr. <b>${pemilik}</b> (${alamat}).</li>
           <li><b>Kondisi Teknis:</b> Konstruksi berupa ${mat} berukuran ${pjg} m x ${lbr} m untuk ${peruntukan}. Kondisi: ${tiang} dengan freeboard ± ${fb} cm.</li>
-          <li><b>Langkah Penanganan:</b> Kami bersama perangkat desa (${saksi}) telah melakukan sosialisasi persuasif. Pemilik kooperatif dan telah menandatangani BAP serta Surat Pernyataan Kesanggupan bermeterai.</li>
+          <li><b>Langkah Penanganan:</b> Kami bersama saksi (${saksi}${ketSaksi ? ' - ' + ketSaksi : ''}) telah melakukan sosialisasi persuasif. Pemilik kooperatif dan telah menandatangani BAP serta Surat Pernyataan Kesanggupan bermeterai.</li>
         </ol>
         <p style="margin-top:8px">Mohon arahan dan tindak lanjut peninjauan oleh Tim Rekomtek ${val('namaBalai')}. Terima kasih.</p>
         <div style="margin-top:24px;display:flex;justify-content:flex-end">
           <div style="text-align:center;width:210px">
-            Petugas Lapangan,<br/><br/><br/><br/>(<b>${petugas}</b>)<br/>NIP. ${nip}
+            Petugas Lapangan,<br/><br/><br/><br/>(<b>${petugas}</b>)${nipLineNota}
           </div>
         </div>
       </div>
@@ -1786,7 +1810,7 @@
     window._toastTimer = setTimeout(() => t.classList.remove('show'), 2300);
   }
 
-  function isiContohData() {
+ function isiContohData() {
     document.getElementById('daerahIrigasi').value = "D.I. Mrican Kanan";
     document.getElementById('namaSaluran').value = "Saluran Sekunder Warujayeng (Patok HM 12+50)";
     document.getElementById('desaKec').value = "Desa Tanjunganom, Kec. Tanjunganom";
@@ -1799,7 +1823,8 @@
     document.getElementById('alamatPemilik').value = "Dusun Krajan RT 02 RW 01, Desa Tanjunganom";
     document.getElementById('namaPetugas').value = "Agus Setiawan, S.T.";
     document.getElementById('nipPetugas').value = "19860415 201503 1 004";
-    document.getElementById('namaSaksi').value = "Budi Santoso (Kepala Dusun)";
+    document.getElementById('namaSaksi').value = "Budi Santoso";
+    document.getElementById('ketSaksi').value = "Kepala Dusun Krajan • No. HP 081345678910";
     document.getElementById('panjangJembatan').value = "5.5";
     document.getElementById('lebarJembatan').value = "3.0";
     document.getElementById('freeboard').value = "45";
@@ -1829,68 +1854,30 @@
   }
 
   /* =========================
-   GOOGLE APPS SCRIPT SYNC
-   ========================= */
-const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbymT9Gm4rC_bBWXDogTi7pTNYxLq0qJpiD--RM30BSv6Ipo7mEvSPG7ADy03iFSD97q/exec";
+     GOOGLE APPS SCRIPT SYNC
+     ========================= */
+  const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbymT9Gm4rC_bBWXDogTi7pTNYxLq0qJpiD--RM30BSv6Ipo7mEvSPG7ADy03iFSD97q/exec";
 
-function getAllFormData() {
-  const obj = {};
-  if (typeof FIELD_IDS !== "undefined" && Array.isArray(FIELD_IDS)) {
+  function getAllFormData() {
+    const obj = {};
     FIELD_IDS.forEach(id => {
       const el = document.getElementById(id);
       obj[id] = el ? el.value.trim() : "";
     });
+    const evalTitle = document.getElementById("eval-title");
+    obj.statusTeknis = evalTitle ? evalTitle.textContent.trim() : "";
+    return obj;
   }
-  const evalTitle = document.getElementById("eval-title");
-  obj.statusTeknis = evalTitle ? evalTitle.textContent.trim() : "";
-  return obj;
-}
 
-function kompresDataUrlUntukPayload(dataUrl, maxWidth = 960, quality = 0.72) {
-  return new Promise((resolve) => {
-    if (!dataUrl || !dataUrl.startsWith("data:image")) {
-      resolve("");
-      return;
+  function buildPrintableHtmlForPdf() {
+    const container = document.getElementById("rendered-documents");
+    if (!container.innerHTML.trim()) {
+      renderDocs();
     }
-    const img = new Image();
-    img.onload = function () {
-      let w = img.width;
-      let h = img.height;
-      if (w > maxWidth) {
-        h = Math.round((h * maxWidth) / w);
-        w = maxWidth;
-      }
-      const canvas = document.createElement("canvas");
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(img, 0, 0, w, h);
-      resolve(canvas.toDataURL("image/jpeg", quality));
-    };
-    img.onerror = function () {
-      resolve(dataUrl);
-    };
-    img.src = dataUrl;
-  });
-}
+    const clone = container.cloneNode(true);
+    clone.querySelectorAll(".doc-badge-label").forEach(el => el.remove());
 
-async function buildPrintableHtmlForPdf() {
-  const container = document.getElementById("rendered-documents");
-  if (container && !container.innerHTML.trim() && typeof renderDocs === "function") {
-    renderDocs();
-  }
-
-  const clone = container ? container.cloneNode(true) : document.createElement("div");
-  clone.querySelectorAll(".doc-badge-label").forEach(el => el.remove());
-
-  const imgs = clone.querySelectorAll("img");
-  for (const img of imgs) {
-    if (img.src && img.src.startsWith("data:image")) {
-      img.src = await kompresDataUrlUntukPayload(img.src, 960, 0.72);
-    }
-  }
-
-  return `<!DOCTYPE html>
+    return `<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8" />
@@ -1953,66 +1940,49 @@ async function buildPrintableHtmlForPdf() {
 </head>
 <body>${clone.innerHTML}</body>
 </html>`;
-}
+  }
 
-async function kirimKeGoogleDriveDanSheets() {
-  const btn = document.getElementById("btn-sync-gas");
-  const originalHtml = btn ? btn.innerHTML : "";
-  if (btn) {
+  async function kirimKeGoogleDriveDanSheets() {
+    const btn = document.getElementById("btn-sync-gas");
+    const originalHtml = btn.innerHTML;
     btn.disabled = true;
     btn.innerHTML = `<span>Mengirim ke Drive & Sheets...</span>`;
-  }
 
-  try {
-    const htmlDoc = await buildPrintableHtmlForPdf();
-    const payload = {
-      data: getAllFormData(),
-      htmlDocument: htmlDoc
-    };
-
-    const response = await fetch(GAS_WEB_APP_URL, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload)
-    });
-
-    const rawText = await response.text();
-    let result;
     try {
-      result = JSON.parse(rawText);
-    } catch (e) {
-      throw new Error("Respons GAS bukan JSON valid. Cek pengaturan akses Web App (Anyone).");
-    }
+      const payload = {
+        data: getAllFormData(),
+        htmlDocument: buildPrintableHtmlForPdf()
+      };
 
-    if (result.status !== "success") {
-      throw new Error(result.message || "Gagal memproses di Google Apps Script");
-    }
+      const response = await fetch(GAS_WEB_APP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
 
-    const box = document.getElementById("gas-result-box");
-    const nameEl = document.getElementById("gas-pdf-name");
-    const linkEl = document.getElementById("gas-pdf-link");
+      const result = await response.json();
+      if (result.status !== "success") {
+        throw new Error(result.message || "Gagal memproses di GAS");
+      }
 
-    if (nameEl) nameEl.textContent = `File: ${result.pdfName}`;
-    if (linkEl) linkEl.href = result.pdfUrl;
-    if (box) box.classList.remove("hidden");
+      const box = document.getElementById("gas-result-box");
+      const nameEl = document.getElementById("gas-pdf-name");
+      const linkEl = document.getElementById("gas-pdf-link");
 
-    if (typeof showToast === "function") {
+      nameEl.textContent = `File: ${result.pdfName}`;
+      linkEl.href = result.pdfUrl;
+      box.classList.remove("hidden");
+
       showToast("PDF & data tersimpan di Drive & Sheets");
-    }
-  } catch (err) {
-    if (typeof showToast === "function") {
+    } catch (err) {
       showToast("Gagal kirim: " + (err.message || "Cek koneksi/URL GAS"));
-    } else {
-      alert("Gagal kirim: " + (err.message || err));
-    }
-  } finally {
-    if (btn) {
+    } finally {
       btn.disabled = false;
       btn.innerHTML = originalHtml;
-      if (typeof lucide !== "undefined") lucide.createIcons();
+      lucide.createIcons();
     }
   }
-}
+
   // Init
   loadFromLocal();
   loadChecklist();
