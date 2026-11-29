@@ -392,18 +392,75 @@ select.field-input {
 /* =========================================
    7. PRINT STYLES (A4)
    ========================================= */
+/* =========================================
+   PRINT STYLES (A4 PROFESIONAL)
+   ========================================= */
 @media print {
-  body { background: white !important; padding: 0 !important; }
-  .no-print, .ios-tabbar, .ios-header, .doc-badge-label { display: none !important; }
-  .app-shell { max-width: 100% !important; padding: 0 !important; }
+  @page {
+    size: A4 portrait;
+    margin: 15mm 20mm; /* Margin standar surat resmi */
+  }
+
+  body {
+    background: white !important;
+    padding: 0 !important;
+    font-family: "Times New Roman", Times, serif !important;
+    font-size: 11pt !important;
+    line-height: 1.4 !important;
+  }
+
+  .no-print, .ios-tabbar, .ios-header, .doc-badge-label, 
+  .ios-segmented-wrap, .ios-btn, #gas-result-box, 
+  .sketsa-toolbar {
+    display: none !important;
+  }
+
+  .app-shell {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
   .print-wrap { display: block !important; }
   .doc-preview-list { padding: 0 !important; gap: 0 !important; }
-  .doc-item { box-shadow: none !important; border: none !important; border-radius: 0 !important; margin: 0 !important; padding: 12mm 18mm !important; page-break-after: always; font-size: 11.5pt !important; line-height: 1.45 !important; overflow: visible !important; }
-  .doc-item:last-child { page-break-after: auto; }
-  .kop-logo-box { width: 68px !important; height: 68px !important; }
-  .kop-line-1 { font-size: 12pt !important; }
-  .kop-line-2 { font-size: 11.5pt !important; }
-  .kop-line-3 { font-size: 13pt !important; }
-  .kop-line-4 { font-size: 9pt !important; }
-  .sketsa-container { border: none !important; padding: 0 !important; }
+
+  /* Setiap dokumen jadi 1 halaman */
+  .doc-item {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    page-break-after: always;
+    break-inside: avoid; /* Mencegah isi terpotong di tengah */
+  }
+  
+  .doc-item:last-child {
+    page-break-after: auto;
+  }
+
+  /* Kop Surat */
+  .kop-surat-wrap { border-bottom: 2px solid #000 !important; padding-bottom: 4px; margin-bottom: 10px; }
+  .kop-surat-wrap::after { border-bottom: 0.5px solid #000 !important; }
+  .kop-logo-box { width: 60px !important; height: 60px !important; border: none !important; }
+  .kop-line-1 { font-size: 11pt !important; font-weight: bold; }
+  .kop-line-2 { font-size: 10.5pt !important; font-weight: bold; }
+  .kop-line-3 { font-size: 12pt !important; font-weight: 900; }
+  .kop-line-4 { font-size: 8pt !important; }
+
+  /* Tabel Dokumen */
+  .doc-table { margin: 6px 0 !important; }
+  .doc-table td { padding: 1px 0 !important; font-size: 11pt !important; }
+  
+  /* Blok Tanda Tangan */
+  .ttd-block {
+    page-break-inside: avoid; /* Pastikan blok ttd tidak terpotong */
+    break-inside: avoid;
+    margin-top: 20px !important;
+  }
+
+  /* Gambar Sketsa & Foto */
+  .sketsa-container { border: none !important; padding: 0 !important; margin: 10px 0 !important; }
+  .sketsa-img { max-height: 300px !important; width: auto !important; display: block; margin: 0 auto; }
+  .doc-item img { max-height: 200px !important; object-fit: contain; }
 }
