@@ -152,13 +152,24 @@ function switchTab(idx) {
   currentTab = idx;
   document.querySelectorAll('.page').forEach((p, i) => p.classList.toggle('hidden', i !== idx));
   document.querySelectorAll('.ios-tab').forEach(t => t.classList.toggle('active', parseInt(t.dataset.tab) === idx));
+  
+  // Update Progress Bar (Hanya manipulasi lebar, warna diurus CSS)
   for (let i = 0; i < 5; i++) {
     const pill = document.getElementById(`pill-${i}`);
     if (!pill) continue;
-    pill.classList.remove('active', 'done');
-    if (i < idx) pill.classList.add('done');
-    if (i === idx) pill.classList.add('active');
+    
+    if (i < idx) {
+      pill.style.width = "100%";
+      pill.style.opacity = "1";
+    } else if (i === idx) {
+      pill.style.width = "50%"; // Sedang di sini (setengah berjalan)
+      pill.style.opacity = "1";
+    } else {
+      pill.style.width = "0%";
+      pill.style.opacity = "0.5";
+    }
   }
+  
   window.scrollTo({ top: 0, behavior: 'smooth' });
   
   if (idx === 3) {
