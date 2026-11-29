@@ -19,6 +19,15 @@
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 
 <link rel="stylesheet" href="css/style.css" />
+
+<script>
+  const originalWarn = console.warn;
+  console.warn = function(...args) {
+    if (args[0] && args[0].includes("cdn.tailwindcss.com")) return;
+    originalWarn.apply(console, args);
+  };
+</script>
+  
 </head>
 <body>
 
