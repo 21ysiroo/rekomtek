@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#2B3E70" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Rekomtek BBWS" />
+<title>Rekomtek SDA — Pendataan Jembatan Irigasi (BBWS Brantas)</title>
+
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="ios-header no-print">
+  <div class="app-shell">
+    <div class="px-3.5 py-2.5 flex items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img src="assets/images/logo-pu.svg" alt="Logo PU" class="w-11 h-11 rounded-lg shrink-0 shadow-sm border border-[#2B3E70]/20" />
+        <div class="min-w-0 leading-tight">
+          <div class="text-[9.5px] font-bold text-[#2B3E70] uppercase tracking-tight truncate">Kementerian Pekerjaan Umum dan Perumahan Rakyat</div>
+          <div class="text-[9.5px] font-semibold text-gray-600 uppercase tracking-tight truncate">Direktorat Jenderal Sumber Daya Air</div>
+          <div class="text-[12.5px] font-extrabold text-gray-900 uppercase tracking-tight truncate">Balai Besar Wilayah Sungai Brantas</div>
+        </div>
+      </div>
+      <button onclick="openActionSheet()" aria-label="Menu Opsi" class="w-9 h-9 rounded-full bg-black/5 flex items-center justify-center active:bg-black/10 shrink-0">
+        <i data-lucide="more-horizontal" style="width:20px;height:20px;color:#2B3E70"></i>
+      </button>
+    </div>
+    <div class="step-bar">
+      <div class="step-pill active" id="pill-0"></div>
+      <div class="step-pill" id="pill-1"></div>
+      <div class="step-pill" id="pill-2"></div>
+      <div class="step-pill" id="pill-3"></div>
+      <div class="step-pill" id="pill-4"></div>
+    </div>
+  </div>
+</header>
+
+<div class="app-shell">
+  <main class="no-print">
+
+    <!-- PAGE 1: LOKASI -->
+    <section id="page-0" class="page">
+      <div class="large-title">Lokasi Saluran</div>
+      <div class="page-subtitle">Identitas kop surat instansi & titik koordinat jembatan irigasi.</div>
+
+      <div class="ios-group-title">Kop Surat Instansi</div>
+      <div class="ios-group">
+        <div class="field-row">
+          <div class="field-icon" style="background:#EAEEF7"><i data-lucide="landmark" style="width:17px;height:17px;color:#2B3E70"></i></div>
+          <div class="field-body">
+            <label class="field-label" for="kementerian">Kementerian / Pemerintah</label>
+            <input id="kementerian" type="text" value="KEMENTERIAN PEKERJAAN UMUM DAN PERUMAHAN RAKYAT" oninput="onDataChange()" class="field-input" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-icon" style="background:#E8F5E9"><i data-lucide="building-2" style="width:17px;height:17px;color:#34C759"></i></div>
+          <div class="field-body">
+            <label class="field-label" for="ditjen">Direktorat Jenderal / Dinas</label>
+            <input id="ditjen" type="text" value="DIREKTORAT JENDERAL SUMBER DAYA AIR" oninput="onDataChange()" class="field-input" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-icon" style="background:#FFF8E1"><i data-lucide="briefcase" style="width:17px;height:17px;color:#FF9500"></i></div>
+          <div class="field-body">
+            <label class="field-label" for="namaBalai">Balai / Unit Pelaksana Teknis</label>
+            <input id="namaBalai" type="text" value="BALAI BESAR WILAYAH SUNGAI BRANTAS" oninput="onDataChange()" class="field-input" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-icon" style="background:#F3E5F5"><i data-lucide="map-pin" style="width:17px;height:17px;color:#AF52DE"></i></div>
+          <div class="field-body">
+            <label class="field-label" for="alamatKantor">Alamat & Kontak Kantor</label>
+            <textarea id="alamatKantor" rows="2" oninput="onDataChange()" class="field-input">Jl. Menganti No.312 Wiyung - Surabaya 60402 Telp. (031) 7523488, 7526631 Fax. 7523488</textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="ios-group-title">Data Titik Lapangan</div>
+      <div class="ios-group">
+        <div class="field-row">
+          <div class="field-icon" style="background:#FFEBEE"><i data-lucide="calendar-days" style="width:17px;height:17px;color:#FF3B30"></i></div>
+          <div class="field-body">
+            <label class="field-label" for="tanggalSurat">Tanggal Pemeriksaan</label>
+            <input id="tanggalSurat" type="date" oninput="onDataChange()" class="field-input" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-icon" style="background:#E0F7FA"><i data-lucide="droplets" style="width:17px;height:17px;color:#00ACC1"></i></div>
+          <div class="field-body">
+            <label class="field-label" for="daerahIrigasi">Daerah Irigasi (D.I.)</label>
+            <input id="daerahIrigasi" type="text" oninput="onDataChange()" class="field-input" placeholder="Contoh: D.I. Mrican Kanan" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-icon" style="background:#EAEEF7"><i data-lucide="route" style="width:17px;height:17px;color:#2B3E70"></i></div>
+          <div class="field-body">
+            <label class="field-label" for="namaSaluran">Nama Saluran & Patok HM</label>
+            <input id="namaSaluran" type="text" oninput="onDataChange()" class="field-input" placeholder="Contoh: Saluran Induk / Sekunder HM 12+50" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-icon" style="background:#FFF8E1"><i data-lucide="home" style="width:17px;height:17px;color:#FF9500"></i></div>
+          <div class="field-body">
+            <label class="field-label" for="desaKec">Desa / Kelurahan & Kecamatan</label>
+            <input id="desaKec" type="text" oninput="onDataChange()" class="field-input" placeholder="Contoh: Desa Wiyung, Kec. Wiyung" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-icon" style="background:#E8F5E9"><i data-lucide="map" style="width:17px;height:17px;color:#34C759"></i></div>
+          <div class="field-body">
+            <label class="field-label" for="kabupaten">Kabupaten / Kota</label>
+            <input id="kabupaten" type="text" oninput="onDataChange()" class="field-input" placeholder="Contoh: Kota Surabaya" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-icon" style="background:#F3E5F5"><i data-lucide="navigation" style="width:17px;height:17px;color:#AF52DE"></i></div>
+          <div class="field-body">
+            <label class="field-label" for="koordinat">Titik Koordinat (GPS)</label>
+            <input id="koordinat" type="text" oninput="onDataChange()" class="field-input" placeholder="-7.314500, 112.695200" />
+            <button type="button" onclick="ambilGPS()" class="mt-2 py-2 px-3 rounded-lg bg-[#2B3E70]/10 text-[#2B3E70] text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 active:bg-[#2B3E70]/20">
+              <i data-lucide="crosshair" style="width:15px;height:15px"></i> Ambil Titik GPS Otomatis
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-4 pb-6">
+        <button type="button" onclick="switchTab(1)" class="ios-btn ios-btn-primary">
+          Lanjut ke Data Pemilik <i data-lucide="arrow-right" style="width:18px;height:18px"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 2: PEMILIK -->
+    <section id="page-1" class="page hidden">
+      <div class="large-title">Pemilik & Saksi</div>
+      <div class="page-subtitle">Identitas penanggung jawab jembatan, petugas lapangan, dan saksi desa.</div>
+
+      <div class="ios-group-title">Data Pemilik Jembatan</div>
+      <div class="ios-group">
+        <div class="field-row">
+          <div class="field-icon" style="background:#EAEEF7"><i data-lucide="user" style="width:17px;height:17px;color:#2B3E70"></i></div>
+          <div class="field-body">
+            <label class="field-label" for="namaPemilik">Nama Lengkap Pemilik</label>
+            <input id="namaPemilik" type="text" oninput="onDataChange()" class="field-input" placeholder="Sesuai KTP" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-icon" style="background:#E8F5E9"><i data-lucide="id-card" style="width:17px;height:17px;color:#34C759"></i></div>
+          <div class="field-body">
+            <label class="field-label" for="nikPemilik">Nomor Induk Kependudukan (NIK)</label>
+            <input id="nikPemilik" type="text" inputmode="numeric" maxlength="16" oninput="onDataChange()" class="field-input" placeholder="16 digit angka NIK" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-icon" style="background:#FFF3E0"><i data-lucide="hammer" style="width:17px;height:17px;color:#FF9500"></i></div>
+          <div class="field-body">
+            <label class="field-label" for="pekerjaanPemilik">Pekerjaan</label>
+            <input id="pekerjaanPemilik" type="text" oninput="onDataChange()" class="field-input" placeholder="Contoh: Petani / Wiraswasta" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-icon" style="background:#FFEBEE"><i data-lucide="phone" style="width:17px;height:17px;color:#FF3B30"></i></div>
+          <div class="field-body">
+            <label class="field-label" for="hpPemilik">Nomor Telepon / WhatsApp</label>
+            <input id="hpPemilik" type="tel" oninput="onDataChange()" class="field-input" placeholder="08xxxxxxxxxx" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-icon" style="background:#F3E5F5"><i data-lucide="house" style="width:17px;height:17px;color:#AF52DE"></i></div>
+          <div class="field-body">
+            <label class="field-label" for="alamatPemilik">Alamat Lengkap Pemilik</label>
+            <textarea id="alamatPemilik" rows="2" oninput="onDataChange()" class="field-input" placeholder="Dusun, RT/RW, Desa, Kecamatan"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="ios-group-title">Petugas & Saksi Pemeriksaan</div>
+      <div class="ios-group">
+        <div class="field-row">
+          <div class="field-icon" style="background:#E0F7FA"><i data-lucide="hard-hat" style="width:17px;height:17px;color:#00ACC1"></i></div>
+          <div class="field-body">
+            <label class="field-label" for="namaPetugas">Nama Petugas Lapangan</label>
+            <input id="namaPetugas" type="text" oninput="onDataChange()" class="field-input" placeholder="Nama lengkap & gelar" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-icon" style="background:#EAEEF7"><i data-lucide="badge-check" style="width:17px;height:17px;color:#2B3E70"></i></div>
+          <div class="field-body">
+            <label class="field-label" for="nipPetugas">NIP / Nomor Petugas</label>
+            <input id="nipPetugas" type="text" oninput="onDataChange()" class="field-input" placeholder="Opsional" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-icon" style="background:#FFF8E1"><i data-lucide="crown" style="width:17px;height:17px;color:#FF9500"></i></div>
+          <div class="field-body">
+            <label class="field-label" for="jabatanAtasan">Tujuan Nota Dinas (Atasan)</label>
+            <input id="jabatanAtasan" type="text" value="Kepala Balai Besar Wilayah Sungai Brantas" oninput="onDataChange()" class="field-input" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-icon" style="background:#E8F5E9"><i data-lucide="users" style="width:17px;height:17px;color:#34C759"></i></div>
+          <div class="field-body">
+            <label class="field-label" for="namaSaksi">Nama Saksi</label>
+            <input id="namaSaksi" type="text" oninput="onDataChange()" class="field-input" placeholder="Nama lengkap saksi" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-icon" style="background:#FFF3E0"><i data-lucide="info" style="width:17px;height:17px;color:#FF9500"></i></div>
+          <div class="field-body">
+            <label class="field-label" for="ketSaksi">Jabatan & Keterangan Saksi</label>
+            <input id="ketSaksi" type="text" oninput="onDataChange()" class="field-input" placeholder="Contoh: Kepala Desa" />
+          </div>
+        </div>
+      </div>
+
+      <div class="px-4 pb-6 flex gap-2.5">
+        <button type="button" onclick="switchTab(0)" class="ios-btn ios-btn-ghost" style="width:54px;padding:0;flex-shrink:0">
+          <i data-lucide="arrow-left" style="width:20px;height:20px"></i>
+        </button>
+        <button type="button" onclick="switchTab(2)" class="ios-btn ios-btn-primary">
+          Lanjut ke Spesifikasi Teknis <i data-lucide="arrow-right" style="width:18px;height:18px"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 3: TEKNIS -->
+    <section id="page-2" class="page hidden">
+      <div class="large-title">Spesifikasi Teknis</div>
+      <div class="page-subtitle">Dimensi konstruksi jembatan & unggah foto dokumentasi lapangan.</div>
+
+      <div class="ios-group-title">Jenis Konstruksi & Peruntukan</div>
+      <div class="ios-group">
+        <div class="field-row">
+          <div class="field-icon" style="background:#FFEBEE"><i data-lucide="blocks" style="width:17px;height:17px;color:#FF3B30"></i></div>
+          <div class="field-body">
+            <label class="field-label" for="material">Material Konstruksi</label>
+            <select id="material" onchange="evaluasiTeknis(); onDataChange()" class="field-input">
+              <option value="Beton Bertulang (Permanen)">Beton Bertulang (Permanen)</option>
+              <option value="Konstruksi Baja / Besi">Konstruksi Baja / Besi</option>
+              <option value="Kayu / Bambu (Semi Permanen)">Kayu / Bambu (Semi Permanen)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-icon" style="background:#EAEEF7"><i data-lucide="signpost" style="width:17px;height:17px;color:#2B3E70"></i></div>
+          <div class="field-body">
+            <label class="field-label" for="peruntukan">Peruntukan Jembatan</label>
+            <select id="peruntukan" onchange="onDataChange()" class="field-input">
+              <option value="Akses Rumah Pribadi">Akses Rumah Pribadi</option>
+              <option value="Jalan Umum / Lingkungan Warga">Jalan Umum / Lingkungan Warga</option>
+              <option value="Jalan Usaha Tani">Jalan Usaha Tani</option>
+              <option value="Akses Komersial / Tempat Usaha">Akses Komersial / Tempat Usaha</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-icon" style="background:#FFF3E0"><i data-lucide="anchor" style="width:17px;height:17px;color:#FF9500"></i></div>
+          <div class="field-body">
+            <label class="field-label" for="tiangSaluran">Keberadaan Tiang di Saluran</label>
+            <select id="tiangSaluran" onchange="evaluasiTeknis(); onDataChange()" class="field-input">
+              <option value="Tidak Ada (Bentang Penuh)">Tidak Ada (Bentang Penuh)</option>
+              <option value="Ada Tiang di Badan Saluran">Ada Tiang di Badan Saluran</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="ios-group-title">Dimensi Pengukuran</div>
+      <div class="ios-group">
+        <div class="field-row">
+          <div class="field-icon" style="background:#E0F7FA"><i data-lucide="ruler" style="width:17px;height:17px;color:#00ACC1"></i></div>
+          <div class="field-body">
+            <label class="field-label" for="panjangJembatan">Panjang Bentang Jembatan</label>
+            <div class="unit-wrap">
+              <input id="panjangJembatan" type="number" inputmode="decimal" step="0.1" oninput="onDataChange()" class="field-input" placeholder="0.0" />
+              <span class="unit-badge">meter</span>
+            </div>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-icon" style="background:#E8F5E9"><i data-lucide="move-horizontal" style="width:17px;height:17px;color:#34C759"></i></div>
+          <div class="field-body">
+            <label class="field-label" for="lebarJembatan">Lebar Jembatan</label>
+            <div class="unit-wrap">
+              <input id="lebarJembatan" type="number" inputmode="decimal" step="0.1" oninput="onDataChange()" class="field-input" placeholder="0.0" />
+              <span class="unit-badge">meter</span>
+            </div>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-icon" style="background:#F3E5F5"><i data-lucide="arrow-up-from-line" style="width:17px;height:17px;color:#AF52DE"></i></div>
+          <div class="field-body">
+            <label class="field-label" for="freeboard">Freeboard</label>
+            <div class="unit-wrap">
+              <input id="freeboard" type="number" inputmode="numeric" step="1" oninput="evaluasiTeknis(); onDataChange()" class="field-input" placeholder="0" />
+              <span class="unit-badge">cm</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="eval-box" class="eval-box ok">
+        <i data-lucide="check-circle-2" id="eval-icon" style="width:20px;height:20px;flex-shrink:0;margin-top:2px"></i>
+        <div>
+          <div id="eval-title" class="font-bold text-[14px] mb-0.5">Status Teknis: Memenuhi Kriteria Dasar</div>
+          <div id="eval-text" class="text-[13px] leading-snug opacity-90">Konstruksi bentang penuh tanpa tiang dan ruang bebas aliran memadai.</div>
+        </div>
+      </div>
+
+      <div class="ios-group-title">Dokumentasi Foto & Watermark</div>
+      <div class="ios-group">
+        <div class="field-row">
+          <div class="field-icon" style="background:#EAEEF7"><i data-lucide="type" style="width:17px;height:17px;color:#2B3E70"></i></div>
+          <div class="field-body">
+            <label class="field-label" for="wmCatatan">Catatan Tambahan Watermark Foto</label>
+            <input id="wmCatatan" type="text" oninput="refreshWatermarkIfExists()" class="field-input" placeholder="Contoh: OPIII SP 444 / Tampak Hulu" />
+          </div>
+        </div>
+        <label class="field-row items-center" style="cursor:pointer">
+          <div class="field-icon" style="background:#FFEBEE;margin-top:0"><i data-lucide="camera" style="width:17px;height:17px;color:#FF3B30"></i></div>
+          <div class="field-body">
+            <div class="text-[15px] font-semibold text-[#2B3E70]">Ambil / Pilih Foto Jembatan</div>
+            <div class="text-[12px] text-[#8E8E93]">Otomatis diberi watermark</div>
+          </div>
+          <i data-lucide="chevron-right" style="width:18px;height:18px;color:#C7C7CC"></i>
+          <input type="file" accept="image/*" capture="environment" onchange="handleFoto(event)" class="hidden" />
+        </label>
+      </div>
+
+      <div id="photo-preview" class="photo-preview">
+        <div class="text-center p-5 text-[#8E8E93] text-[13px]">
+          <i data-lucide="image-plus" style="width:36px;height:36px;margin:0 auto 8px;display:block;opacity:0.5"></i>
+          Belum ada foto lapangan dipilih
+        </div>
+      </div>
+
+      <div class="px-4 pb-6 flex gap-2.5">
+        <button type="button" onclick="switchTab(1)" class="ios-btn ios-btn-ghost" style="width:54px;padding:0;flex-shrink:0">
+          <i data-lucide="arrow-left" style="width:20px;height:20px"></i>
+        </button>
+        <button type="button" onclick="switchTab(3)" class="ios-btn ios-btn-success">
+          Pratinjau & Cetak <i data-lucide="file-text" style="width:18px;height:18px"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 4: DOKUMEN -->
+    <section id="page-3" class="page hidden">
+      <div class="large-title">Cetak Berkas PDF</div>
+      <div class="page-subtitle">Pratinjau 5 dokumen resmi BBWS Brantas.</div>
+
+      <div class="ios-segmented-wrap">
+        <div class="ios-segmented">
+          <div class="ios-seg active" onclick="filterDoc('all', this)">Semua (5)</div>
+          <div class="ios-seg" onclick="filterDoc('doc-bap', this)">BAP</div>
+          <div class="ios-seg" onclick="filterDoc('doc-pernyataan', this)">Pernyataan</div>
+          <div class="ios-seg" onclick="filterDoc('doc-permohonan', this)">Permohonan</div>
+          <div class="ios-seg" onclick="filterDoc('doc-nota', this)">Nota</div>
+          <div class="ios-seg" onclick="filterDoc('doc-lampiran', this)">Foto</div>
+        </div>
+      </div>
+
+      <div class="px-4 pb-4 space-y-2.5">
+        <button type="button" onclick="window.print()" class="ios-btn ios-btn-primary">
+          <i data-lucide="printer" style="width:18px;height:18px"></i> Cetak / Simpan Lokal Jadi PDF
+        </button>
+        <button type="button" id="btn-sync-gas" onclick="kirimKeGoogleDriveDanSheets()" class="ios-btn ios-btn-success">
+          <i data-lucide="cloud-upload" style="width:18px;height:18px"></i> Simpan PDF ke Drive & Data ke Sheets
+        </button>
+        <div id="gas-result-box" class="hidden p-3 rounded-xl bg-white border border-gray-200 text-[13px] space-y-1.5">
+          <div class="font-bold text-[#166534]">Berhasil Diunggah ke Google Workspace</div>
+          <div id="gas-pdf-name" class="text-gray-700 break-all"></div>
+          <a id="gas-pdf-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-[#2B3E70] underline">Buka File PDF di Google Drive</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: SOP -->
+    <section id="page-4" class="page hidden">
+      <div class="large-title">SOP & Checklist</div>
+      <div class="page-subtitle">Acuan langkah prosedural, perlengkapan lapangan, dan syarat berkas pemohon.</div>
+
+      <div class="ios-group">
+        <div class="p-3.5 flex items-center justify-between">
+          <div>
+            <div class="text-[12px] font-semibold text-[#8E8E93] uppercase">Progres Checklist</div>
+            <div id="checklist-counter" class="text-[16px] font-bold text-[#2B3E70] mt-0.5">0 / 12 Selesai</div>
+          </div>
+          <button type="button" onclick="resetChecklist()" class="py-1.5 px-3 rounded-lg bg-[#F2F2F7] text-[12px] font-semibold text-[#6D6D72] active:bg-gray-300">Reset</button>
+        </div>
+      </div>
+
+      <div class="ios-group-title">Kebutuhan Wajib di Lapangan</div>
+      <div class="sop-card">
+        <div class="text-[14px] font-bold text-gray-900 mb-2 flex items-center gap-2">
+          <i data-lucide="briefcase" style="width:16px;height:16px;color:#2B3E70"></i> Perlengkapan, Identitas & Pendamping
+        </div>
+        <label class="check-item" data-chk="chk-1"><input type="checkbox" onchange="toggleChecklist(this)" /><div class="check-text text-[13.5px] leading-snug"><b>Perangkat & Alat Ukur:</b> HP/tablet GPS, kamera, meteran.</div></label>
+        <label class="check-item" data-chk="chk-2"><input type="checkbox" onchange="toggleChecklist(this)" /><div class="check-text text-[13.5px] leading-snug"><b>Identitas:</b> Surat tugas & pendampingan aparat desa.</div></label>
+        <label class="check-item" data-chk="chk-3"><input type="checkbox" onchange="toggleChecklist(this)" /><div class="check-text text-[13.5px] leading-snug"><b>Berkas:</b> Blanko BAP, Surat Pernyataan, Nota Dinas.</div></label>
+      </div>
+
+      <div class="ios-group-title">Langkah Demi Langkah</div>
+      <div class="sop-card">
+        <div class="flex items-center gap-2.5 mb-2"><span class="sop-step-badge">1</span><div class="text-[14px] font-bold text-gray-900">Dokumentasi & Pendataan</div></div>
+        <label class="check-item" data-chk="chk-4"><input type="checkbox" onchange="toggleChecklist(this)" /><div class="check-text text-[13.5px] leading-snug">Foto dari berbagai sudut & catat D.I., saluran, patok HM, koordinat.</div></label>
+        <label class="check-item" data-chk="chk-5"><input type="checkbox" onchange="toggleChecklist(this)" /><div class="check-text text-[13.5px] leading-snug">Ukur panjang, lebar, freeboard, material, peruntukan.</div></label>
+        <label class="check-item" data-chk="chk-6"><input type="checkbox" onchange="toggleChecklist(this)" /><div class="check-text text-[13.5px] leading-snug">Catat identitas pemilik (NIK, HP, alamat).</div></label>
+      </div>
+
+      <div class="sop-card">
+        <div class="flex items-center gap-2.5 mb-2"><span class="sop-step-badge">2</span><div class="text-[14px] font-bold text-gray-900">Sosialisasi & Berkas</div></div>
+        <label class="check-item" data-chk="chk-7"><input type="checkbox" onchange="toggleChecklist(this)" /><div class="check-text text-[13.5px] leading-snug">Jelaskan aturan sempadan & alur Rekomtek secara persuasif.</div></label>
+        <label class="check-item" data-chk="chk-8"><input type="checkbox" onchange="toggleChecklist(this)" /><div class="check-text text-[13.5px] leading-snug">Minta tanda tangan BAP & Surat Pernyataan bermeterai.</div></label>
+      </div>
+
+      <div class="sop-card">
+        <div class="flex items-center gap-2.5 mb-2"><span class="sop-step-badge">3</span><div class="text-[14px] font-bold text-gray-900">Pelaporan & Arsip</div></div>
+        <label class="check-item" data-chk="chk-9"><input type="checkbox" onchange="toggleChecklist(this)" /><div class="check-text text-[13.5px] leading-snug">Ajukan Nota Dinas ke atasan dengan lampiran lengkap.</div></label>
+        <label class="check-item" data-chk="chk-10"><input type="checkbox" onchange="toggleChecklist(this)" /><div class="check-text text-[13.5px] leading-snug">Simpan arsip digital dokumen bertanda tangan.</div></label>
+      </div>
+
+      <div class="sop-card">
+        <div class="flex items-center gap-2.5 mb-2"><span class="sop-step-badge">4</span><div class="text-[14px] font-bold text-gray-900">Tindak Lanjut</div></div>
+        <label class="check-item" data-chk="chk-11"><input type="checkbox" onchange="toggleChecklist(this)" /><div class="check-text text-[13.5px] leading-snug">Jika tidak kooperatif, serahkan ke instansi berwenang.</div></label>
+        <label class="check-item" data-chk="chk-12"><input type="checkbox" onchange="toggleChecklist(this)" /><div class="check-text text-[13.5px] leading-snug"><b>Larangan:</b> Membongkar sepihak / menerima pungutan.</div></label>
+      </div>
+
+      <div class="px-4 pb-6">
+        <button type="button" onclick="switchTab(0)" class="ios-btn ios-btn-primary">Mulai / Kembali ke Formulir <i data-lucide="arrow-right" style="width:18px;height:18px"></i></button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PRINT AREA -->
+  <div id="print-area" class="print-wrap hidden">
+    <div id="rendered-documents" class="doc-preview-list"></div>
+  </div>
+</div>
+
+<!-- TAB BAR -->
+<nav class="ios-tabbar no-print">
+  <div class="app-shell flex">
+    <div class="ios-tab active" data-tab="0" onclick="switchTab(0)"><i data-lucide="map-pinned"></i><span>Lokasi</span></div>
+    <div class="ios-tab" data-tab="1" onclick="switchTab(1)"><i data-lucide="users-round"></i><span>Pemilik</span></div>
+    <div class="ios-tab" data-tab="2" onclick="switchTab(2)"><i data-lucide="ruler"></i><span>Teknis</span></div>
+    <div class="ios-tab" data-tab="3" onclick="switchTab(3)"><i data-lucide="file-check-2"></i><span>Dokumen</span></div>
+    <div class="ios-tab" data-tab="4" onclick="switchTab(4)"><i data-lucide="clipboard-list"></i><span>SOP</span></div>
+  </div>
+</nav>
+
+<!-- ACTION SHEET -->
+<div id="action-sheet" class="sheet-backdrop hidden no-print" onclick="closeActionSheet(event)">
+  <div class="sheet-box" onclick="event.stopPropagation()">
+    <div class="sheet-group">
+      <div class="py-3 px-4 text-center text-[12px] font-semibold text-[#8E8E93]">Opsi Formulir Lapangan</div>
+      <button type="button" onclick="isiContohData(); closeActionSheet()" class="sheet-btn">Isi Data Contoh (Demo)</button>
+      <button type="button" onclick="resetFormData(); closeActionSheet()" class="sheet-btn danger">Hapus & Reset Semua Isian</button>
+    </div>
+    <div class="sheet-group">
+      <button type="button" onclick="closeActionSheet()" class="sheet-btn cancel">Batal</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="ios-toast no-print">
+  <i data-lucide="check-circle-2" style="width:16px;height:16px;color:#34C759;flex-shrink:0"></i>
+  <span id="toast-msg">Tersimpan</span>
+</div>
+
+<!-- SCRIPTS -->
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/photo.js"></script>
+<script src="js/sketsa.js"></script>
+<script src="js/document.js"></script>
+<script src="js/gas.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
