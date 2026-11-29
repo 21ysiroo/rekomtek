@@ -1,7 +1,15 @@
 function getKopSurat() {
+  // Logo PU dalam format SVG inline
+  const logoSvg = `<svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">
+    <rect width="1000" height="1000" fill="#2B3E70"/>
+    <path d="M0 0 H165 V50 C340 50 465 175 465 350 C465 525 340 650 165 650 H0 Z" fill="#FFCA1A"/>
+    <path d="M550 0 H1000 V675 H950 C950 790 860 875 750 875 C640 875 550 790 550 675 Z" fill="#FFCA1A"/>
+    <path d="M52 1000 C52 862 164 750 301 750 C438 750 550 862 550 1000 Z" fill="#FFCA1A"/>
+  </svg>`;
+
   return `<div class="kop-surat-wrap">
     <div class="kop-surat-inner">
-      <div class="kop-logo-box" style="background:#2B3E70;color:#FFCA1A;text-align:center;line-height:54px;font-weight:bold;font-family:Arial;">PU</div>
+      <div class="kop-logo-box">${logoSvg}</div>
       <div class="kop-text-box">
         <div class="kop-line-1">${val('kementerian')}</div>
         <div class="kop-line-2">${val('ditjen')}</div>
